@@ -8,16 +8,25 @@ A small, unofficial macOS companion for FL Studio and Discord desktop. Choose wh
 
 Tested on Apple silicon with FL Studio 2026. Target macOS 14 or later. Use the default Image-Line user data folder.
 
-1. Create an application in the [Discord Developer Portal](https://discord.com/developers/applications). Copy its numeric Application ID. Never enter a bot token.
-2. From this folder, run `./manage.command` and paste the ID. From source you need Apple's Swift compiler and command line tools. The prebuilt Mac release includes the binaries. On upgrade, press Return to keep your ID.
-3. Open Discord desktop and FL Studio. Under **Options → MIDI settings**, select **FL Presence** in Input, enable it, choose **FL Presence (user)** as the controller type and assign the same unused port number to the FL Presence input and output. Leave master sync off. Refresh devices or reopen FL Studio if needed. On upgrade reload the controller under **View → Script output → FL Presence** or restart FL Studio after saving your work.
-4. Open **FL Presence** in your user Applications folder. Choose your appearance, sharing preferences and labels. Click **Save changes**. The sample card uses example data. Switching editors updates Discord within a few seconds.
+1. [Download the latest release](https://github.com/s63s/fl-presence/releases/latest) and unzip **FLPresence-Apple-Silicon.zip**.
+2. Double-click **manage.command**. FL Presence opens automatically. The shared Discord application and artwork are already configured. No developer account, bot, token or additional Discord authorization is needed.
+3. Open Discord desktop and FL Studio. With activity sharing enabled, the basic status and timer work without a MIDI setup. If FL Studio was already open, save your work and reopen it if the controller is missing.
+
+### Optional dynamic activities and BPM
+
+In FL Studio, open **Options → MIDI settings**. Select **FL Presence** under Input, enable it and choose **FL Presence (user)** as the controller type. Give the FL Presence input and output the same unused port number. Leave master sync off. Refresh the device list if needed.
+
+Choose your appearance, sharing preferences and labels in **FL Presence** in your user Applications folder. Click **Save changes**. The preview uses sample data. You can close the settings window.
+
+### Building from source
+
+With Apple’s Swift compiler and command line tools installed, run `zsh manage.command` in the source directory. The prebuilt release needs no compiler.
 
 The installer sets up a per-user LaunchAgent, the controller under Documents/Image-Line/FL Studio/Settings/Hardware/FL Presence, and a helper in ~/Library/Application Support/FLPresence. No administrator privileges are needed. Prebuilt releases are ad-hoc signed, without Apple notarization. If macOS blocks a downloaded binary, review the source and build locally.
 
 ## Artwork
 
-**Official** uses Image-Line’s hosted PNG. For **Windows**, **Mac**, **Retro**, **Zoom**, **Light** and **White**, open the Icons directory after building (or right-click FL Presence.app → Show Package Contents → Contents → Resources → Icons) and upload those six files under your own Discord application’s **Rich Presence → Art Assets**. Save the lowercase keys `windows`, `mac`, `retro`, `zoom`, `light` and `white`. The app does not upload images. A missing asset can leave the card blank. Use Official while Discord refreshes its cache.
+Choose Windows, Zoom, Retro, Mac, Official, Light or White. The shared application hosts six icons and Official uses Image-Line’s hosted PNG. No uploads are needed. Each person’s activity is sent to their own locally running Discord client.
 
 Windows uses the standalone fruit from FL Studio’s installed BigFruit.png, without a tile. Mac uses the local application icon. The source build generates both from the local installation. The build downloads the Official preview from Image-Line, falling back to the Mac preview offline.
 
@@ -44,13 +53,13 @@ With FL Studio open, restart a missed launch using `launchctl kickstart "gui/$(i
 ## Build, test and remove
 
 ```sh
-./build.command
+zsh build.command
 swiftc Shared.swift Tests/OptionsTests.swift -o build/check
 ./build/check
 python3 Tests/controller.py
 ```
 
-Run `./manage.command remove` from the installer folder to unload the rule, remove the controller and helper, and move the settings app to Trash. It retains settings.json for reinstall. Delete that file manually to forget saved preferences.
+Run `zsh manage.command remove` from the installer folder to unload the rule, remove the controller and helper, and move the settings app to Trash. It retains settings.json for reinstall. Delete that file manually to forget saved preferences.
 
 ## Artwork and rights
 

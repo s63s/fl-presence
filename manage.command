@@ -16,14 +16,10 @@ if [[ "${1:-}" == remove ]]; then
   echo "Settings retained in $dir/settings.json"
   exit
 fi
-if [[ $# == 0 ]]; then
-  read "client?Discord Application ID (press Return to keep existing settings): "
-else
-  client="$1"
-fi
-if [[ -n "$client" && ! "$client" =~ '^[0-9]{17,20}$' ]]; then echo 'Invalid ID'; exit 1; fi
-if [[ -z "$client" && ! -s "$dir/id" ]]; then echo "An application ID is required."; exit 1; fi
-if [[ -f build.command ]]; then ./build.command; fi
+# Public Discord application identifier. No credentials are required.
+client="${1:-1586118743325671468}"
+if [[ ! "$client" =~ '^[0-9]{17,20}$' ]]; then echo 'Invalid ID'; exit 1; fi
+if [[ -f build.command ]]; then /bin/zsh ./build.command; fi
 mkdir -p "$HOME/Applications"
 if [[ -e "$app" && ! -f "$app/Contents/MacOS/FLPresenceSettings" ]]; then echo "Another app exists at $app"; exit 1; fi
 ditto "build/FL Presence.app" "$app"
@@ -33,7 +29,7 @@ mkdir -p "$dir" "$HOME/Library/LaunchAgents"
 cp build/Presence "$dir/Presence.new"
 launchctl bootout "$domain/$name" 2>/dev/null || true
 mv "$dir/Presence.new" "$dir/Presence"
-if [[ -n "$client" ]]; then print -r -- "$client" > "$dir/id"; fi
+print -r -- "$client" > "$dir/id"
 auto=yes
 login=no
 if [[ -f "$plist" ]]; then
