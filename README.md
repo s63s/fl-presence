@@ -1,56 +1,131 @@
-# FL Presence
+<div align="center">
+  <img src="Icons/retro.png" width="104" alt="FL Presence">
+  <h1>FL Presence</h1>
+  <p><strong>Show what you’re working on in FL Studio, right on your Discord profile.</strong></p>
+  <p>macOS 14+ &nbsp; · &nbsp; Apple silicon &nbsp; · &nbsp; Discord desktop</p>
+  <a href="https://github.com/s63s/fl-presence/releases/latest/download/FLPresence-Apple-Silicon.zip"><img src="https://img.shields.io/badge/Download_for_Mac-FF943D?style=for-the-badge&logo=apple&logoColor=171717" alt="Download for Mac"></a>
+  <p><a href="https://github.com/s63s/fl-presence/releases/latest">Release notes</a> &nbsp; · &nbsp; <a href="#quick-start">Setup</a> &nbsp; · &nbsp; <a href="#settings">Settings</a> &nbsp; · &nbsp; <a href="#troubleshooting">Troubleshooting</a></p>
+</div>
 
-A small, unofficial macOS companion for FL Studio and Discord desktop. Choose what friends see, then close the settings window. The helper runs on demand.
+Open the Piano Roll and your status can say **Writing melodies**. Hit play and it changes to **Listening back**. Switch to the Mixer after playback stops and friends see **Mixing a track**. You can rewrite every label or keep one message for the whole session.
 
-<img src="Icons/zoom.png" alt="Zoom artwork" width="66"> <img src="Icons/retro.png" alt="Retro artwork" width="66">
+<table>
+<tr>
+<td><img src="Icons/zoom.png" width="70" alt="Zoom"></td>
+<td><strong>FL Studio</strong><br>Writing melodies<br><sub>24:36 elapsed</sub></td>
+<td><img src="Icons/light.png" width="70" alt="Light"></td>
+<td><strong>FL Studio 26</strong><br>Listening back<br><sub>Midnight · 128 BPM</sub></td>
+<td><img src="Icons/retro.png" width="70" alt="Retro"></td>
+<td><strong>FL Studio 2026</strong><br>Mixing a track<br><sub>42:18 elapsed</sub></td>
+</tr>
+</table>
 
-## Install
+*Example profiles. Project names and tempo are private by default.*
 
-Tested on Apple silicon with FL Studio 2026. Target macOS 14 or later. Use the default Image-Line user data folder.
+## Quick start
 
-1. [Download the latest release](https://github.com/s63s/fl-presence/releases/latest) and unzip **FLPresence-Apple-Silicon.zip**.
-2. Double-click **manage.command**. FL Presence opens automatically. The shared Discord application and artwork are already configured. No developer account, bot, token or additional Discord authorization is needed.
-3. Open Discord desktop and FL Studio. With activity sharing enabled, the basic status and timer work without a MIDI setup. If FL Studio was already open, save your work and reopen it if the controller is missing.
+1. [Download the Apple silicon ZIP](https://github.com/s63s/fl-presence/releases/latest/download/FLPresence-Apple-Silicon.zip) and unzip it. Use the release ZIP if you want the prebuilt app.
+2. Double-click **manage.command** in the extracted folder. The installer opens **FL Presence**. Discord and the artwork are already configured.
+3. Open **Discord desktop** and **FL Studio**. Enable activity sharing in Discord if it’s off. You’ll get a basic status and session timer immediately.
+
+The release was tested with FL Studio 2026 on Apple silicon using the default Image-Line data folder. It’s ad-hoc signed and hasn’t been notarized by Apple. If macOS blocks it, you can [build from source](#build-from-source).
 
 ### Optional dynamic activities and BPM
 
-In FL Studio, open **Options → MIDI settings**. Select **FL Presence** under Input, enable it and choose **FL Presence (user)** as the controller type. Give the FL Presence input and output the same unused port number. Leave master sync off. Refresh the device list if needed.
+For automatic editor labels and tempo, connect the included virtual controller once. You don’t need a physical MIDI device.
 
-Choose your appearance, sharing preferences and labels in **FL Presence** in your user Applications folder. Click **Save changes**. The preview uses sample data. You can close the settings window.
+1. In FL Studio, open **Options → MIDI settings** with **F10**.
+2. Under **Input**, select **FL Presence** and turn on **Enable**.
+3. Set **Controller type** to **FL Presence (user)**. Some builds show **FL Presence**.
+4. Assign the **same unused port number** to the FL Presence input and output. Leave **Send master sync** off.
+5. Close settings, stop playback and open the Mixer. Within a few seconds, Discord should show **Mixing a track**.
 
-### Building from source
+## Settings
 
-With Apple’s Swift compiler and command line tools installed, run `zsh manage.command` in the source directory. The prebuilt release needs no compiler.
+Find **FL Presence** in Spotlight or your user Applications folder. Use the preview menu to try different activities with sample data. Click **Save changes** or press **⌘S** to apply edits. **Revert** discards unsaved edits. You can close the window while Discord keeps updating.
 
-The installer sets up a per-user LaunchAgent, the controller under Documents/Image-Line/FL Studio/Settings/Hardware/FL Presence, and a helper in ~/Library/Application Support/FLPresence. No administrator privileges are needed. Prebuilt releases are ad-hoc signed, without Apple notarization. If macOS blocks a downloaded binary, review the source and build locally.
+### Appearance
 
-## Artwork
+Choose **FL Studio**, **FL Studio 26** or **FL Studio 2026** for a 26.x build. The short and full versions follow the detected FL Studio version after an upgrade. If the version is unavailable, the app uses **FL Studio**.
 
-Choose Windows, Zoom, Retro, Mac, Official, Light or White. The shared application hosts six icons and Official uses Image-Line’s hosted PNG. No uploads are needed. Each person’s activity is sent to their own locally running Discord client.
+Choose from **Windows**, **Zoom**, **Retro**, **Mac**, **Official**, **Light** and **White**. Windows shows the standalone fruit. White is a monochrome silhouette for dark backgrounds. On supported Discord clients, clicking the large artwork opens this repository.
 
-Windows uses the standalone fruit from FL Studio’s installed BigFruit.png, without a tile. Mac uses the local application icon. The source build generates both from the local installation. The build downloads the Official preview from Image-Line, falling back to the Mac preview offline.
+### Sharing
 
-## Optional GitHub link
+| Setting | Default | What friends see |
+| --- | --- | --- |
+| Show elapsed time | On | Time since FL Studio opened. Changing editors keeps the timer running. |
+| Show tempo in BPM | Off | The current tempo when the controller reports a valid reading. |
+| Show project name | Off | Your public alias or the detected project name. |
+| Public alias | Blank | A fixed name such as **Midnight** replaces the filename across projects. |
+| Change activity with FL Studio | On | The current activity label. Switch it off to always show your Default label. |
+| Show away status when idle | On | The Away label after 5 minutes of Mac inactivity. Choose 1–60 minutes. |
 
-The large image links to https://github.com/s63s/fl-presence. To override this, put another owner/repo in ~/Library/Application Support/FLPresence/repository.txt and restart the helper. The large artwork opens the repository in Discord clients supporting large_url. Leave it blank to omit the link.
+> [!TIP]
+> To show a nickname without sharing filenames, enable **Show project name**, enter a **Public alias**, then save both changes together. An alias works without Accessibility permission.
 
-## Sharing and detection
+With project sharing enabled and no alias, the helper looks for an `.flp` filename in FL Studio’s main window title. This requires macOS Accessibility permission for the **Presence** helper. If the title or permission is missing, the name stays hidden. FL Presence never opens project files or records audio.
 
-- Choose the plain name, short version or full year. FL Presence reads the running FL Studio bundle version on startup, falling back to the installed app. Build 26.x offers FL Studio, FL Studio 26 and FL Studio 2026. Unknown builds use the plain name. Change the nine labels, set an away interval from 1 to 60 minutes, or disable dynamic text to use the default label.
-- The controller checks focused editors, playback and recording using [Image-Line MIDI scripting](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/midi_scripting.htm). Recording includes MIDI. Export detection relies on English hints and can miss renders. Away uses Mac-wide inactivity. The helper reads elapsed input times, not key contents.
-- BPM and project sharing start off. The virtual MIDI output carries mode and tempo locally. Only enabled details are included in Discord activity. Unsupported or stale tempo readings are omitted. Project and tempo are hidden while away.
-- Use a public alias for a predictable project label. With project sharing on and no alias, the helper checks the main FL window for an .flp filename. This needs macOS Accessibility permission for the Presence executable in ~/Library/Application Support/FLPresence. Grant it only if comfortable. No filename appears if permission or title data is missing. Project names may be public. No project files or audio are read.
-- Preferences and aliases are stored locally in settings.json. The last-ack file records the latest accepted activity without the project or BPM line.
+### Activity labels
 
-## Startup and troubleshooting
+Edit any of the nine messages. Select a field to preview its activity. Clear a field to restore its default when you save, or use **Reset labels** to restore all nine.
 
-Open **Startup** to turn on automatic launch, enable an optional check at login, or manually start, stop and restart the helper. Switches take effect immediately. Automatic launch defaults to on and the login check defaults to off. Both settings persist across upgrades. Turn both off for manual operation. Closing settings does not stop Discord activity.
+| Trigger | Default message |
+| --- | --- |
+| No recognized editor or no controller signal | Working on a track |
+| Piano Roll | Writing melodies |
+| Channel Rack | Making beats |
+| Playlist | Arranging a track |
+| Mixer | Mixing a track |
+| Playback | Listening back |
+| Recording during playback, including MIDI | Recording |
+| Detected render or export | Exporting a track |
+| Mac idle while stopped | Taking a break |
 
-macOS launchd watches the FL Studio Support/Logs/Startup directory for changes. It does not read log contents. The helper exits after the last FL instance quits. Other directory changes can wake it for a five-second launch check. If logging is disabled or the folder moves, automatic startup can fail. Update the paths in manage.command for custom installations.
+Playback and recording take priority over the focused editor. Export detection uses English render messages and can miss some exports. Away mode uses time since keyboard or mouse activity across your Mac, hides the project and BPM, and leaves playback, recording and detected exports alone.
 
-With FL Studio open, restart a missed launch using `launchctl kickstart "gui/$(id -u)/local.flpresence.listener"`. If the activity stays generic, verify both virtual ports and reload the controller. Check Discord activity privacy and desktop connectivity.
+### Startup
 
-## Build, test and remove
+Startup switches apply immediately. You can see whether FL Studio is open and whether the helper is running.
+
+| Control | Behavior |
+| --- | --- |
+| Start when FL Studio opens | **On by default.** macOS watches for changes in FL Studio’s startup log folder. The helper exits when the last FL Studio instance quits. |
+| Check for FL Studio at login | **Off by default.** Checks once at sign-in in case FL Studio is already running. |
+| Start / Restart helper | Connects or reconnects Discord while FL Studio stays open. |
+| Stop helper | Ends the current presence session without closing your project. |
+
+For manual control, turn both switches off and use **Start helper** after opening FL Studio. Automatic mode needs no permanent FL Presence listener. A change in the startup folder can briefly wake the helper to check whether FL Studio is running.
+
+## Troubleshooting
+
+<details>
+<summary><strong>Discord shows no activity</strong></summary>
+
+Open Discord desktop and check activity sharing. In **FL Presence → Startup**, confirm FL Studio is open, then start or restart the helper. Automatic startup depends on FL Studio creating logs in its default startup folder.
+
+</details>
+
+<details>
+<summary><strong>The status stays on “Working on a track” or BPM is missing</strong></summary>
+
+Check **Sharing** and the [MIDI setup](#optional-dynamic-activities-and-bpm). If the controller is missing, refresh the device list or save your project and reopen FL Studio. After an upgrade, use **View → Script output → FL Presence → Reload script**.
+
+</details>
+
+<details>
+<summary><strong>How do I uninstall?</strong></summary>
+
+Quit the settings app. Open Terminal in the extracted installer folder and run `zsh manage.command remove`. This unloads automatic startup, removes the helper and controller, and moves the settings app to Trash. Preferences remain in `~/Library/Application Support/FLPresence/settings.json` for a future reinstall.
+
+</details>
+
+## Build from source
+
+<details>
+<summary><strong>Build, install and test locally</strong></summary>
+
+With Apple’s command line tools installed, run `zsh manage.command` from the repository root to build and install. To build without installing and run the tests, use the following commands. The controller tests require Python 3.
 
 ```sh
 zsh build.command
@@ -59,8 +134,15 @@ swiftc Shared.swift Tests/OptionsTests.swift -o build/check
 python3 Tests/controller.py
 ```
 
-Run `zsh manage.command remove` from the installer folder to unload the rule, remove the controller and helper, and move the settings app to Trash. It retains settings.json for reinstall. Delete that file manually to forget saved preferences.
+The build uses artwork from the installed FL Studio app and downloads the Official preview from Image-Line. The prebuilt release requires no compiler or separate Python installation.
 
-## Artwork and rights
+</details>
 
-Independent project, unaffiliated with Image-Line or Discord. FL Studio, the fruit logo and Discord marks belong to their respective owners. The two supplied reference icons retain their original owners’ rights. No trademark or third-party artwork license is granted. Check redistribution rights before publishing artwork or binary releases.
+## Contributors
+
+- [**@s63s**](https://github.com/s63s) — Creator and maintainer. Product direction, design and testing.
+- [**OpenAI Codex**](https://openai.com/codex/) — AI coding assistant. Swift implementation, FL Studio integration, tests and documentation.
+
+---
+
+<sub>Independent project. FL Studio and its artwork belong to Image-Line and their respective owners. FL Presence is unaffiliated with Image-Line and Discord.</sub>
